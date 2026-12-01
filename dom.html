@@ -5,251 +5,213 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>СтройСмета.ру — Комплексные калькуляторы строительства дома</title>
 <style>
-* { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, sans-serif; }
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: sans-serif; }
 body { background: #f1f5f9; color: #0f172a; padding-bottom: 50px; }
-header { background: #fff; border-bottom: 1px solid #cbd5e1; padding: 14px 16px; position: sticky; top: 0; z-index: 10; }
-.top { max-width: 960px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+header { background: #fff; border-bottom: 1px solid #cbd5e1; padding: 14px; }
+.top { max-width: 960px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
 .logo { font-size: 20px; font-weight: 800; color: #2563eb; text-decoration: none; }
-.nav-links { display: flex; gap: 8px; }
-.nav-link { text-decoration: none; color: #0f172a; font-weight: 700; font-size: 14px; padding: 7px 14px; border-radius: 8px; background: #e2e8f0; }
-.nav-link.active { background: #2563eb; color: #fff; }
-.badge { background: #0f172a; color: #fff; border: none; padding: 8px 16px; border-radius: 99px; font-weight: 700; cursor: pointer; }
+.nav { display: flex; gap: 8px; }
+.nlink { text-decoration: none; color: #0f172a; font-weight: 700; font-size: 14px; padding: 7px 12px; border-radius: 8px; background: #e2e8f0; }
+.nlink.active { background: #2563eb; color: #fff; }
+.badge { background: #0f172a; color: #fff; border: none; padding: 8px 14px; border-radius: 99px; font-weight: 700; cursor: pointer; }
 .badge span { background: #10b981; padding: 2px 8px; border-radius: 99px; margin-left: 4px; }
 .wrap { max-width: 960px; margin: 0 auto; padding: 0 16px; }
 .tabs { display: flex; gap: 8px; flex-wrap: wrap; padding: 16px 0; }
-.tab { background: #fff; border: 1px solid #cbd5e1; padding: 9px 14px; border-radius: 99px; font-size: 13px; font-weight: 600; cursor: pointer; }
+.tab { background: #fff; border: 1px solid #cbd5e1; padding: 8px 14px; border-radius: 99px; font-size: 13px; font-weight: 600; cursor: pointer; }
 .tab.active { background: #2563eb; color: #fff; border-color: #2563eb; }
-.card { background: #fff; border-radius: 16px; padding: 22px; border: 1px solid #cbd5e1; display: none; }
+.card { background: #fff; border-radius: 16px; padding: 20px; border: 1px solid #cbd5e1; display: none; }
 .card.active { display: block; }
 h1 { font-size: 20px; margin-bottom: 6px; }
-.desc { color: #64748b; font-size: 13px; margin-bottom: 16px; }
+.desc { color: #64748b; font-size: 13px; margin-bottom: 14px; }
 .row { display: flex; gap: 12px; margin-bottom: 12px; flex-wrap: wrap; }
 .col { flex: 1; min-width: 170px; }
 label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 4px; }
-input, select { width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 15px; }
-.btn { width: 100%; background: #2563eb; color: #fff; border: none; padding: 13px; border-radius: 10px; font-size: 15px; font-weight: 700; cursor: pointer; margin-top: 6px; }
-.res { margin-top: 16px; padding: 16px; background: #eff6ff; border-radius: 12px; border: 1px solid #bfdbfe; display: none; }
-.res-list { list-style: none; margin-bottom: 12px; font-size: 15px; }
-.res-list li { padding: 5px 0; border-bottom: 1px dashed #bfdbfe; display: flex; justify-content: space-between; }
-.add { width: 100%; background: #10b981; color: #fff; border: none; padding: 12px; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 15px; }
+input, select { width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px; }
+.btn { width: 100%; background: #2563eb; color: #fff; border: none; padding: 12px; border-radius: 10px; font-size: 15px; font-weight: 700; cursor: pointer; }
+.res { margin-top: 16px; padding: 14px; background: #eff6ff; border-radius: 12px; border: 1px solid #bfdbfe; display: none; }
+.rlist { list-style: none; margin-bottom: 10px; font-size: 14px; }
+.rlist li { padding: 5px 0; border-bottom: 1px dashed #bfdbfe; display: flex; justify-content: space-between; }
+.add { width: 100%; background: #10b981; color: #fff; border: none; padding: 11px; border-radius: 8px; font-weight: 700; cursor: pointer; }
 table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 14px; }
 th, td { border-bottom: 1px solid #cbd5e1; padding: 10px 6px; text-align: left; }
 .shops { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 6px; }
 .tag { font-size: 11px; font-weight: 700; text-decoration: none; padding: 3px 7px; border-radius: 5px; color: #fff; }
 .tot { margin-top: 14px; padding: 14px; background: #f8fafc; border-radius: 10px; display: flex; justify-content: space-between; font-weight: 800; font-size: 18px; }
+.seo { background: #fff; border-radius: 16px; padding: 20px; border: 1px solid #cbd5e1; margin-top: 20px; font-size: 14px; line-height: 1.5; }
 </style>
 </head>
 <body>
 <header>
-    <div class="top">
-        <a href="index.html" class="logo">🏗️ СтройСмета.ру</a>
-        <div class="nav-links">
-            <a href="index.html" class="nav-link">🏠 Квартира</a>
-            <a href="dom.html" class="nav-link active">🏡 Стройка дома</a>
-        </div>
-        <button class="badge" onclick="show('smeta', document.getElementById('t-smeta'))">📋 Моя смета <span id="cnt">0</span></button>
+  <div class="top">
+    <a href="index.html" class="logo">🏗️ СтройСмета.ру</a>
+    <div class="nav">
+      <a href="index.html" class="nlink">🏠 Квартира</a>
+      <a href="dom.html" class="nlink active">🏡 Стройка дома</a>
     </div>
+    <button class="badge" onclick="show('smeta')">📋 Смета <span id="cnt">0</span></button>
+  </div>
 </header>
 <div class="wrap">
 <div class="tabs">
-    <button class="tab active" onclick="show('found', this)">🧱 Фундамент под ключ</button>
-    <button class="tab" onclick="show('walls', this)">🏢 Стены из блоков</button>
-    <button class="tab" onclick="show('roof', this)">🏠 Кровля под ключ</button>
-    <button class="tab" onclick="show('fence', this)">🚧 Забор под ключ</button>
-    <button class="tab" id="t-smeta" style="border-color:#10b981" onclick="show('smeta', this)">📋 Общая смета</button>
+  <button class="tab active" onclick="show('found', this)">🧱 Фундамент под ключ</button>
+  <button class="tab" onclick="show('walls', this)">🏢 Стены из блоков</button>
+  <button class="tab" onclick="show('roof', this)">🏠 Кровля под ключ</button>
+  <button class="tab" onclick="show('fence', this)">🚧 Забор под ключ</button>
+  <button class="tab" onclick="show('smeta', this)">📋 Общая смета</button>
 </div>
 
 <div id="found" class="card active">
-    <h1>Комплексный расчет ленточного фундамента</h1>
-    <p class="desc">Считает сразу бетон, рабочую арматуру, вязальную проволоку и доску для опалубки.</p>
-    <div class="row">
-        <div class="col"><label>Общая длина ленты (м):</label><input type="number" id="f-l" value="40"></div>
-        <div class="col"><label>Ширина ленты (м):</label><input type="number" id="f-w" value="0.4" step="0.1"></div>
-        <div class="col"><label>Высота ленты (м):</label><input type="number" id="f-h" value="0.8" step="0.1"></div>
-    </div>
-    <button class="btn" onclick="cFound()">Рассчитать комплект на фундамент</button>
-    <div id="r-found" class="res"><ul class="res-list" id="v-found"></ul><button class="add" onclick="add('found')">➕ Добавить весь комплект (4 позиции) в смету</button></div>
+  <h1>Комплексный расчет ленточного фундамента</h1>
+  <p class="desc">Считает сразу бетон, рабочую арматуру, вязальную проволоку и доску для опалубки.</p>
+  <div class="row">
+    <div class="col"><label>Длина ленты (м):</label><input type="number" id="f-l" value="40"></div>
+    <div class="col"><label>Ширина (м):</label><input type="number" id="f-w" value="0.4" step="0.1"></div>
+    <div class="col"><label>Высота (м):</label><input type="number" id="f-h" value="0.8" step="0.1"></div>
+  </div>
+  <button class="btn" onclick="cFound()">Рассчитать комплект на фундамент</button>
+  <div id="r-found" class="res"><ul class="rlist" id="v-found"></ul><button class="add" onclick="add('found')">➕ Добавить комплект в смету</button></div>
 </div>
 
 <div id="walls" class="card">
-    <h1>Комплексный расчет стен из газоблока</h1>
-    <p class="desc">Считает блоки, клей для газобетона и армирующую кладочную сетку.</p>
-    <div class="row">
-        <div class="col"><label>Периметр стен (м):</label><input type="number" id="w-p" value="36"></div>
-        <div class="col"><label>Высота стен (м):</label><input type="number" id="w-h" value="3" step="0.1"></div>
-        <div class="col"><label>Толщина блока:</label><select id="w-t"><option value="0.3">300 мм</option><option value="0.4">400 мм</option><option value="0.2">200 мм</option></select></div>
-    </div>
-    <button class="btn" onclick="cWalls()">Рассчитать комплект на стены</button>
-    <div id="r-walls" class="res"><ul class="res-list" id="v-walls"></ul><button class="add" onclick="add('walls')">➕ Добавить весь комплект (3 позиции) в смету</button></div>
+  <h1>Комплексный расчет стен из газоблока</h1>
+  <p class="desc">Считает блоки, клей для газобетона и армирующую кладочную сетку.</p>
+  <div class="row">
+    <div class="col"><label>Периметр стен (м):</label><input type="number" id="w-p" value="36"></div>
+    <div class="col"><label>Высота стен (м):</label><input type="number" id="w-h" value="3" step="0.1"></div>
+    <div class="col"><label>Толщина блока:</label><select id="w-t"><option value="0.3">300 мм</option><option value="0.4">400 мм</option><option value="0.2">200 мм</option></select></div>
+  </div>
+  <button class="btn" onclick="cWalls()">Рассчитать комплект на стены</button>
+  <div id="r-walls" class="res"><ul class="rlist" id="v-walls"></ul><button class="add" onclick="add('walls')">➕ Добавить комплект в смету</button></div>
 </div>
 
 <div id="roof" class="card">
-    <h1>Комплексный расчет кровли (профлист + дерево + пленка)</h1>
-    <p class="desc">Считает профлист С20, доску обрешетки, гидроизоляцию и саморезы.</p>
-    <div class="row">
-        <div class="col"><label>Длина крыши по коньку (м):</label><input type="number" id="rf-l" value="12"></div>
-        <div class="col"><label>Длина ската (м):</label><input type="number" id="rf-s" value="5" step="0.1"></div>
-        <div class="col"><label>Количество скатов:</label><select id="rf-c"><option value="2">2 ската (двускатная)</option><option value="1">1 скат (односкатная)</option></select></div>
-    </div>
-    <button class="btn" onclick="cRoof()">Рассчитать комплект на крышу</button>
-    <div id="r-roof" class="res"><ul class="res-list" id="v-roof"></ul><button class="add" onclick="add('roof')">➕ Добавить весь комплект (4 позиции) в смету</button></div>
+  <h1>Комплексный расчет кровли</h1>
+  <p class="desc">Считает профлист С20, доску обрешетки, гидроизоляцию и саморезы.</p>
+  <div class="row">
+    <div class="col"><label>Длина по коньку (м):</label><input type="number" id="rf-l" value="12"></div>
+    <div class="col"><label>Длина ската (м):</label><input type="number" id="rf-s" value="5" step="0.1"></div>
+    <div class="col"><label>Скатов:</label><select id="rf-c"><option value="2">2 ската</option><option value="1">1 скат</option></select></div>
+  </div>
+  <button class="btn" onclick="cRoof()">Рассчитать комплект на крышу</button>
+  <div id="r-roof" class="res"><ul class="rlist" id="v-roof"></ul><button class="add" onclick="add('roof')">➕ Добавить комплект в смету</button></div>
 </div>
 
 <div id="fence" class="card">
-    <h1>Комплексный расчет забора (трубы + профтруба + профлист)</h1>
-    <p class="desc">Считает листы С8, столбы 60х60 (хлысты 6 м), лаги 40х20 (хлысты 6 м), заглушки, краску, цемент и саморезы.</p>
-    <div class="row">
-        <div class="col"><label>Общая длина забора (м):</label><input type="number" id="fn-l" value="50"></div>
-        <div class="col"><label>Высота забора (м):</label><input type="number" id="fn-h" value="2" step="0.1"></div>
-    </div>
-    <button class="btn" onclick="cFence()">Рассчитать комплект забора</button>
-    <div id="r-fence" class="res"><ul class="res-list" id="v-fence"></ul><button class="add" onclick="add('fence')">➕ Добавить весь комплект (7 позиций) в смету</button></div>
+  <h1>Комплексный расчет забора (трубы + профтруба + профлист)</h1>
+  <p class="desc">Считает листы С8, столбы 60х60 (хлысты 6 м), лаги 40х20 (хлысты 6 м), заглушки, краску, цемент и саморезы.</p>
+  <div class="row">
+    <div class="col"><label>Общая длина забора (м):</label><input type="number" id="fn-l" value="50"></div>
+    <div class="col"><label>Высота забора (м):</label><input type="number" id="fn-h" value="2" step="0.1"></div>
+  </div>
+  <button class="btn" onclick="cFence()">Рассчитать комплект забора</button>
+  <div id="r-fence" class="res"><ul class="rlist" id="v-fence"></ul><button class="add" onclick="add('fence')">➕ Добавить комплект в смету</button></div>
 </div>
 <div id="smeta" class="card">
-    <h1>Общая смета материалов (Квартира + Дом)</h1>
-    <label>Ваш регион (стройбаза):</label>
-    <select id="reg" onchange="render()">
-        <option value="https://sdvor.com|СтройДвор">Екатеринбург / Урал (Строительный Двор)</option>
-        <option value="https://obi.ru|OBI">Москва / МО (OBI)</option>
-        <option value="https://maxidom.ru|Максидом">Санкт-Петербург (Максидом)</option>
-        <option value="https://baucenter.ru|Бауцентр">Юг РФ (Бауцентр)</option>
-    </select>
-    <table><thead><tr><th>Материал и сравнение цен</th><th>Кол-во</th><th>Цена</th><th>Сумма</th><th></th></tr></thead><tbody id="tbody"></tbody></table>
-    <div class="tot"><span>Итого бюджет:</span><span id="tot">0 ₽</span></div>
-    <button class="btn" style="background:#0f172a;margin-top:12px" onclick="csv()">📊 Скачать единый Excel (CSV)</button>
+  <h1>Общая смета материалов (Квартира + Дом)</h1>
+  <label>Регион:</label>
+  <select id="reg" onchange="render()">
+    <option value="https://sdvor.com|СтройДвор">Екатеринбург (СтройДвор)</option>
+    <option value="https://obi.ru|OBI">Москва (OBI)</option>
+    <option value="https://maxidom.ru|Максидом">Санкт-Петербург (Максидом)</option>
+  </select>
+  <table>
+    <thead><tr><th>Позиция</th><th>Кол-во</th><th>Цена</th><th>Сумма</th><th></th></tr></thead>
+    <tbody id="tbody"></tbody>
+  </table>
+  <div class="tot"><span>Итого:</span><span id="tot">0 ₽</span></div>
+  <button class="btn" style="background:#0f172a;margin-top:12px" onclick="csv()">📊 Скачать Excel</button>
 </div>
+
+<div class="seo">
+  <h2 style="font-size:18px;margin-bottom:8px;">Как рассчитать материалы для строительства дома и забора</h2>
+  <p style="color:#475569;margin-bottom:8px;">При возведении фундамента, стен и кровли важно учитывать технологические запасы: +5% на усадку бетона и подрезку газоблоков, +15% на перехлест арматуры А500С, а также перевод погонных метров профильной трубы (60х60 и 40х20 мм) в стандартные хлысты по 6 метров для заказа на металлобазе.</p>
 </div>
-<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://sitemaps.org">
-  <url>
-    <loc>https://raschet-stroyki.ru</loc>
-    <priority>1.0</priority>
-  </url>
-  <url>
-    <loc>https://raschet-stroyki.rudom.html</loc>
-    <priority>0.9</priority>
-  </url>
-</urlset>
-<p style="margin-top:16px;font-size:12px;color:#64748b;text-align:center;">Расчет носит справочный характер и основан на усредненных нормах расхода производителей.</p>)
+<p style="margin-top:14px;font-size:12px;color:#64748b;text-align:center;">Расчет носит справочный характер и основан на усредненных нормах расхода производителей.</p>
+</div>
 <script>
-let list = JSON.parse(localStorage.getItem('smeta') || '[]'), tmp = {};
+let list = JSON.parse(localStorage.getItem('smeta') || '[]');
+let tmp = {};
 function show(id, btn) {
-    document.querySelectorAll('.card').forEach(c => c.classList.remove('active'));
-    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-    document.getElementById(id).classList.add('active');
-    if (btn) btn.classList.add('active');
-    if (id === 'smeta') render();
+  document.querySelectorAll('.card').forEach(c => c.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  if (btn) btn.classList.add('active');
+  if (id === 'smeta') render();
 }
-function save() { localStorage.setItem('smeta', JSON.stringify(list)); document.getElementById('cnt').innerText = list.length; }
-function add(k) { if (!tmp[k]) return; tmp[k].forEach(x => list.push({...x, p: 0})); save(); alert('✅ Весь комплект добавлен в смету!'); }
-function showList(elId, boxId, items) {
-    document.getElementById(elId).innerHTML = items.map(i => '<li><span>' + i.name + '</span><b>' + i.q + ' ' + i.u + '</b></li>').join('');
-    document.getElementById(boxId).style.display = 'block';
+function save() {
+  localStorage.setItem('smeta', JSON.stringify(list));
+  document.getElementById('cnt').innerText = list.length;
 }
-
+function add(k) {
+  if (!tmp[k]) return;
+  tmp[k].forEach(x => list.push({ name: x.name, q: x.q, u: x.u, p: 0 }));
+  save();
+  alert('Комплект добавлен в смету!');
+}
+function showList(key, items) {
+  document.getElementById('v-' + key).innerHTML = items.map(i => '<li><span>' + i.name + '</span><b>' + i.q + ' ' + i.u + '</b></li>').join('');
+  document.getElementById('r-' + key).style.display = 'block';
+}
 function cFound() {
-    const l = +document.getElementById('f-l').value||0, w = +document.getElementById('f-w').value||0, h = +document.getElementById('f-h').value||0;
-    const beton = +(l * w * h * 1.05).toFixed(1);
-    const rods117 = Math.ceil((l * 4 * 1.15) / 11.7);
-    const wire = Math.ceil(l * 0.4);
-    const woodM3 = +(l * 2 * (h + 0.1) * 0.025 * 1.1).toFixed(2);
-    tmp.found = [
-        { name: 'Бетон товарный М300', q: beton, u: 'м³' },
-        { name: 'Арматура А500С 12 мм (хлыст 11.7 м)', q: rods117, u: 'шт.' },
-        { name: 'Проволока вязальная 1.2 мм', q: wire, u: 'кг' },
-        { name: 'Доска обрезная 25х150 мм (на опалубку)', q: woodM3, u: 'м³' }
-    ];
-    showList('v-found', 'r-found', tmp.found);
+  const l = +document.getElementById('f-l').value || 0, w = +document.getElementById('f-w').value || 0, h = +document.getElementById('f-h').value || 0;
+  tmp.found = [
+    { name: 'Бетон товарный М300', q: +(l * w * h * 1.05).toFixed(1), u: 'м³' },
+    { name: 'Арматура А500С 12 мм (хлыст 11.7 м)', q: Math.ceil((l * 4 * 1.15) / 11.7), u: 'шт.' },
+    { name: 'Проволока вязальная 1.2 мм', q: Math.ceil(l * 0.4), u: 'кг' },
+    { name: 'Доска обрезная 25х150 мм (опалубка)', q: +(l * 2 * (h + 0.1) * 0.025 * 1.1).toFixed(2), u: 'м³' }
+  ];
+  showList('found', tmp.found);
 }
-
 function cWalls() {
-    const p = +document.getElementById('w-p').value||0, h = +document.getElementById('w-h').value||0, t = +document.getElementById('w-t').value;
-    const vol = +(p * h * t * 1.05).toFixed(1);
-    const glue = Math.ceil(vol * 1.2);
-    const meshRolls = Math.ceil((p * Math.floor(h / 0.6)) / 50);
-    tmp.walls = [
-        { name: 'Газобетонный блок D500', q: vol, u: 'м³' },
-        { name: 'Клей для газобетона 25 кг', q: glue, u: 'меш.' },
-        { name: 'Сетка кладочная базальтовая (рулон 50 м)', q: meshRolls, u: 'рул.' }
-    ];
-    showList('v-walls', 'r-walls', tmp.walls);
+  const p = +document.getElementById('w-p').value || 0, h = +document.getElementById('w-h').value || 0, t = +document.getElementById('w-t').value;
+  const vol = +(p * h * t * 1.05).toFixed(1);
+  tmp.walls = [
+    { name: 'Газобетонный блок D500', q: vol, u: 'м³' },
+    { name: 'Клей для газобетона 25 кг', q: Math.ceil(vol * 1.2), u: 'меш.' },
+    { name: 'Сетка кладочная базальтовая 50 м', q: Math.ceil((p * Math.floor(h / 0.6)) / 50), u: 'рул.' }
+  ];
+  showList('walls', tmp.walls);
 }
-
 function cRoof() {
-    const l = +document.getElementById('rf-l').value||0, s = +document.getElementById('rf-s').value||0, c = +document.getElementById('rf-c').value;
-    const area = l * s * c;
-    const sheets = Math.ceil((l / 1.10) * c);
-    const woodM3 = +((area * 3.5) * 0.025 * 0.1).toFixed(2);
-    const filmRolls = Math.ceil((area * 1.15) / 70);
-    const screwPacks = Math.ceil((area * 8) / 250);
-    tmp.roof = [
-        { name: 'Профлист кровельный С20 (длина ' + s + ' м)', q: sheets, u: 'лист.' },
-        { name: 'Доска обрешетки 25х100 мм', q: woodM3, u: 'м³' },
-        { name: 'Пленка гидроизоляционная (рулон 70 м²)', q: filmRolls, u: 'рул.' },
-        { name: 'Саморезы кровельные (упак. 250 шт)', q: screwPacks, u: 'упак.' }
-    ];
-    showList('v-roof', 'r-roof', tmp.roof);
+  const l = +document.getElementById('rf-l').value || 0, s = +document.getElementById('rf-s').value || 0, c = +document.getElementById('rf-c').value;
+  const area = l * s * c;
+  tmp.roof = [
+    { name: 'Профлист кровельный С20 (' + s + ' м)', q: Math.ceil((l / 1.10) * c), u: 'лист.' },
+    { name: 'Доска обрешетки 25х100 мм', q: +((area * 3.5) * 0.025 * 0.1).toFixed(2), u: 'м³' },
+    { name: 'Пленка гидроизоляционная 70 м²', q: Math.ceil((area * 1.15) / 70), u: 'рул.' },
+    { name: 'Саморезы кровельные (250 шт)', q: Math.ceil((area * 8) / 250), u: 'упак.' }
+  ];
+  showList('roof', tmp.roof);
 }
-
 function cFence() {
-    const l = +document.getElementById('fn-l').value || 0;
-    const h = +document.getElementById('fn-h').value || 2;
-    const sheets = Math.ceil(l / 1.15);
-    const posts = Math.ceil(l / 2.5) + 1;
-    const postHlyst = Math.ceil((posts * 3) / 6);
-    const lagRows = h > 1.8 ? 3 : 2;
-    const lagMeters = Math.ceil(l * lagRows);
-    const lagHlyst = Math.ceil(lagMeters / 6);
-    const paintLiters = Math.ceil(((posts * 3 * 0.24) + (lagMeters * 0.12)) * 0.25);
-    const cementBags = Math.ceil(posts * 0.5);
-    const screwPacks = Math.ceil((sheets * 8) / 250);
-    tmp.fence = [
-        { name: 'Профлист С8 (высота ' + h + ' м)', q: sheets, u: 'лист.' },
-        { name: 'Труба проф. 60х60х2 мм на столбы (хлыст 6 м)', q: postHlyst, u: 'хлыст.' },
-        { name: 'Труба проф. 40х20х1.5 мм на лаги (хлыст 6 м)', q: lagHlyst, u: 'хлыст.' },
-        { name: 'Заглушка пластиковая 60х60 мм на столбы', q: posts, u: 'шт.' },
-        { name: 'Грунт-эмаль по ржавчине 3-в-1', q: paintLiters, u: 'л' },
-        { name: 'Цемент М500 50 кг (для бетонирования столбов)', q: cementBags, u: 'меш.' },
-        { name: 'Саморезы кровельные (упак. 250 шт)', q: screwPacks, u: 'упак.' }
-    ];
-    showList('v-fence', 'r-fence', tmp.fence);
+  const l = +document.getElementById('fn-l').value || 0, h = +document.getElementById('fn-h').value || 2;
+  const sheets = Math.ceil(l / 1.15), posts = Math.ceil(l / 2.5) + 1, lagMeters = Math.ceil(l * (h > 1.8 ? 3 : 2));
+  tmp.fence = [
+    { name: 'Профлист С8 (' + h + ' м)', q: sheets, u: 'лист.' },
+    { name: 'Труба проф. 60х60х2 мм (хлыст 6 м)', q: Math.ceil((posts * 3) / 6), u: 'хлыст.' },
+    { name: 'Труба проф. 40х20х1.5 мм (хлыст 6 м)', q: Math.ceil(lagMeters / 6), u: 'хлыст.' },
+    { name: 'Заглушка пластиковая 60х60 мм', q: posts, u: 'шт.' },
+    { name: 'Грунт-эмаль по ржавчине 3-в-1', q: Math.ceil(((posts * 3 * 0.24) + (lagMeters * 0.12)) * 0.25), u: 'л' },
+    { name: 'Цемент М500 50 кг', q: Math.ceil(posts * 0.5), u: 'меш.' },
+    { name: 'Саморезы кровельные (250 шт)', q: Math.ceil((sheets * 8) / 250), u: 'упак.' }
+  ];
+  showList('fence', tmp.fence);
 }
-
 function render() {
-    const tb = document.getElementById('tbody'); tb.innerHTML = ''; let sum = 0;
-    const [rUrl, rName] = document.getElementById('reg').value.split('|');
-    list.forEach((it, i) => {
-        const s = Math.round(it.q * (it.p || 0)); sum += s; const q = encodeURIComponent(it.name);
-        tb.innerHTML += '<tr><td><b>' + it.name + '</b><div class="shops">' +
-            '<a href="https://lemanapro.ru' + q + '" target="_blank" class="tag" style="background:#43b02a">Лемана ПРО</a>' +
-            '<a href="https://petrovich.ru' + q + '" target="_blank" class="tag" style="background:#d9272e">Петрович</a>' +
-            '<a href="' + rUrl + q + '" target="_blank" class="tag" style="background:#0f172a">' + rName + '</a>' +
-            '<a href="https://vseinstrumenti.ru' + q + '" target="_blank" class="tag" style="background:#be123c">ВсеИнструменты</a>' +
-            '<a href="https://yandex.ru' + q + '" target="_blank" class="tag" style="background:#fc3f1d">Я.Маркет</a>' +
-            '<a href="https://ozon.ru' + q + '" target="_blank" class="tag" style="background:#005bff">Ozon</a>' +
-        '</div></td><td>' + it.q + ' ' + it.u + '</td><td><input type="number" style="width:75px;padding:5px" value="' + (it.p||'') + '" onchange="list[' + i + '].p=+this.value||0;save();render()"></td><td><b>' + s + ' ₽</b></td><td><button style="border:none;background:none;color:red;cursor:pointer" onclick="list.splice(' + i + ',1);save();render()">✕</button></td></tr>';
-    });
-    document.getElementById('tot').innerText = sum + ' ₽';
+  const tb = document.getElementById('tbody'); tb.innerHTML = ''; let sum = 0; const reg = document.getElementById('reg').value.split('|');
+  list.forEach((it, i) => {
+    const s = Math.round(it.q * (it.p || 0)); sum += s; const q = encodeURIComponent(it.name.replace('Инструмент: ', ''));
+    let links = '<div class="shops"><a href="https://lemanapro.ru' + q + '" target="_blank" class="tag" style="background:#43b02a">Лемана</a> <a href="https://petrovich.ru' + q + '" target="_blank" class="tag" style="background:#d9272e">Петрович</a> <a href="' + reg + q + '" target="_blank" class="tag" style="background:#0f172a">' + reg + '</a> <a href="https://vseinstrumenti.ru' + q + '" target="_blank" class="tag" style="background:#be123c">ВсеИнстр.</a> <a href="https://yandex.ru' + q + '" target="_blank" class="tag" style="background:#fc3f1d">Маркет</a> <a href="https://ozon.ru' + q + '" target="_blank" class="tag" style="background:#005bff">Ozon</a></div>';
+    tb.innerHTML += '<tr><td><b>' + it.name + '</b>' + links + '</td><td>' + it.q + ' ' + it.u + '</td><td><input type="number" style="width:70px;padding:4px" value="' + (it.p || '') + '" onchange="list[' + i + '].p=+this.value||0;save();render()"></td><td><b>' + s + ' ₽</b></td><td><button style="border:none;background:none;color:red;cursor:pointer" onclick="list.splice(' + i + ',1);save();render()">✕</button></td></tr>';
+  });
+  document.getElementById('tot').innerText = sum + ' ₽';
 }
 function csv() {
-    let c = '\uFEFFМатериал;Кол-во;Ед.;Цена;Сумма\n';
-    list.forEach(x => c += x.name + ';' + x.q + ';' + x.u + ';' + (x.p||0) + ';' + Math.round(x.q*(x.p||0)) + '\n');
-    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([c], {type:'text/csv;charset=utf-8;'})); a.download = 'smeta_dom_kvartira.csv'; a.click();
+  let c = '\uFEFFПозиция;Кол-во;Ед.;Цена;Сумма\n'; list.forEach(x => c += x.name + ';' + x.q + ';' + x.u + ';' + (x.p || 0) + ';' + Math.round(x.q * (x.p || 0)) + '\n');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([c], { type: 'text/csv;charset=utf-8;' })); a.download = 'smeta.csv'; a.click();
 }
 save();
 </script>
-<!-- Yandex.Metrika counter -->
-<script type="text/javascript">
-    (function(m,e,t,r,i,k,a){
-        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
-        m[i].l=1*new Date();
-        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
-        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
-    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=114809033', 'ym');
-
-    ym(114809033, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
-</script>
-<noscript><div><img src="https://mc.yandex.ru/watch/114809033" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
-<!-- /Yandex.Metrika counter -->
+<script type="text/javascript">(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}k=e.createElement(t),a=e.getElementsByTagName(t),k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,"script","https://yandex.ru","ym");ym(114809033,"init",{clickmap:true,trackLinks:true,accurateTrackBounce:true,webvisor:true});</script>
 </body>
 </html>
