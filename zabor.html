@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Калькулятор забора из профлиста с трубами и лагами — онлайн расчет | СтройСмета.ру</title>
+<meta name="description" content="Онлайн-калькулятор забора из профлиста под ключ: точный расчет листов С8, столбов 60х60 и лаг 40х20 в хлыстах по 6 м, цемента, краски, заглушек и саморезов.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="top">
+    <a href="index.html" class="logo">🏗️ СтройСмета.ру</a>
+    <div class="nav">
+      <a href="index.html" class="nlink">🏠 Квартира</a>
+      <a href="dom.html" class="nlink">🏡 Стройка дома</a>
+      <a href="zabor.html" class="nlink active">🚧 Забор</a>
+    </div>
+    <button class="badge" onclick="location.href='dom.html'">📋 Смета <span id="cnt">0</span></button>
+  </div>
+</header>
+<div class="wrap" style="margin-top:16px;">
+  <div class="card active">
+    <h1>Калькулятор забора из профлиста под ключ (трубы + лаги + листы)</h1>
+    <p style="color:#64748b;font-size:13px;margin-bottom:14px;">Точный расчет материалов с переводом профильной трубы в стандартные 6-метровые хлысты для заказа на металлобазе.</p>
+    
+    <div style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:12px;padding:12px;margin-bottom:14px;text-align:center;">
+      <svg width="100%" height="110" viewBox="0 0 420 110">
+        <rect x="30" y="15" width="10" height="85" fill="#334155"/>
+        <rect x="200" y="15" width="10" height="85" fill="#334155"/>
+        <rect x="370" y="15" width="10" height="85" fill="#334155"/>
+        <rect x="30" y="28" width="350" height="5" fill="#2563eb"/>
+        <rect x="30" y="55" width="350" height="5" fill="#2563eb"/>
+        <rect x="30" y="82" width="350" height="5" fill="#2563eb"/>
+        <rect x="40" y="18" width="160" height="72" fill="#93c5fd" fill-opacity="0.45" stroke="#2563eb" stroke-dasharray="4"/>
+        <text x="120" y="48" font-size="11" fill="#1e3a8a" text-anchor="middle" font-weight="bold">Профлист С8</text>
+        <text x="120" y="68" font-size="10" fill="#334155" text-anchor="middle">Шаг столбов 2.5 м</text>
+        <text x="35" y="12" font-size="10" fill="#0f172a" text-anchor="middle">Столб 60х60</text>
+        <text x="290" y="24" font-size="10" fill="#2563eb" text-anchor="middle">Лаги 40х20 (2–3 ряда)</text>
+      </svg>
+    </div>
+
+    <div class="row">
+      <div class="col"><label>Общая длина забора (м):</label><input type="number" id="fn-l" value="50"></div>
+      <div class="col"><label>Высота забора (м):</label>
+        <select id="fn-h">
+          <option value="1.5">1.5 метра (2 ряда лаг)</option>
+          <option value="1.8">1.8 метра (2 ряда лаг)</option>
+          <option value="2.0" selected>2.0 метра (3 ряда лаг)</option>
+          <option value="2.2">2.2 метра (3 ряда лаг)</option>
+        </select>
+      </div>
+      <div class="col"><label>Шаг столбов (м):</label>
+        <select id="fn-step">
+          <option value="2.5" selected>2.5 метра (стандарт)</option>
+          <option value="2.0">2.0 метра (усиленный, ветровая зона)</option>
+          <option value="3.0">3.0 метра (эконом)</option>
+        </select>
+      </div>
+    </div>
+    <button class="btn" onclick="cFence()">Рассчитать полный комплект забора</button>
+    <div id="r-fence" class="res">
+      <ul class="rlist" id="v-fence"></ul>
+      <button class="add" onclick="addFence()">➕ Добавить весь комплект в общую смету</button>
+    </div>
+  </div>
+
+  <div class="seo">
+    <h2 style="font-size:18px;margin-bottom:8px;">Как правильно рассчитать забор из профнастила своими руками</h2>
+    <p style="color:#475569;margin-bottom:10px;">При заказе материалов на металлобазе важно помнить, что профильная труба продается хлыстами по 6 метров. Для забора высотой 2 метра столб 60х60х2 мм берется длиной 3 метра (2 м над землей и 1 м бетонируется в лунку ниже глубины промерзания) — из одного 6-метрового хлыста получается ровно 2 столба без остатка.</p>
+    <h3 style="font-size:15px;margin:12px 0 6px;">Сколько лаг нужно на забор из профлиста?</h3>
+    <p style="color:#475569;">Для забора высотой до 1,8 м достаточно 2 горизонтальных прожилин из трубы 40х20х1,5 мм. При высоте 2,0–2,2 метра рекомендуется варить 3 ряда лаг (сверху, посередине и снизу), чтобы лист С8 не гнуло сильным порывистым ветром.</p>
+  </div>
+  <p style="margin-top:14px;font-size:12px;color:#64748b;text-align:center;">Расчет носит справочный характер.</p>
+</div>
+
+<script>
+var list = JSON.parse(localStorage.getItem('smeta') || '[]');
+var tmpFence = [];
+document.getElementById('cnt').innerText = list.length;
+
+function cFence() {
+  var l = parseFloat(document.getElementById('fn-l').value) || 0;
+  var h = parseFloat(document.getElementById('fn-h').value) || 2.0;
+  var step = parseFloat(document.getElementById('fn-step').value) || 2.5;
+  var sheets = Math.ceil(l / 1.15);
+  var posts = Math.ceil(l / step) + 1;
+  var rows = h >= 2.0 ? 3 : 2;
+  var lagM = Math.ceil(l * rows);
+  var postLen = h >= 2.0 ? 3.0 : 2.5;
+  var paintL = Math.ceil(((posts * postLen * 0.24) + (lagM * 0.12)) * 0.25);
+  tmpFence = [
+    { name: 'Профлист С8 (высота ' + h + ' м, шир. 1.2 м)', q: sheets, u: 'лист.' },
+    { name: 'Труба проф. 60х60х2 мм на столбы (хлыст 6 м)', q: Math.ceil((posts * postLen) / 6), u: 'хлыст.' },
+    { name: 'Труба проф. 40х20х1.5 мм на лаги (' + rows + ' ряда, хлыст 6 м)', q: Math.ceil(lagM / 6), u: 'хлыст.' },
+    { name: 'Заглушка пластиковая 60х60 мм на столбы', q: posts, u: 'шт.' },
+    { name: 'Грунт-эмаль по ржавчине 3-в-1', q: paintL, u: 'л' },
+    { name: 'Цемент М500 50 кг для бетонирования столбов', q: Math.ceil(posts * 0.5), u: 'меш.' },
+    { name: 'Саморезы кровельные в цвет листа (уп. 250 шт)', q: Math.ceil((sheets * 8) / 250), u: 'упак.' }
+  ];
+  var html = '';
+  for (var i = 0; i < tmpFence.length; i++) {
+    var it = tmpFence.at(i);
+    html += '<li><span>' + it.name + '</span><b>' + it.q + ' ' + it.u + '</b></li>';
+  }
+  document.getElementById('v-fence').innerHTML = html;
+  document.getElementById('r-fence').style.display = 'block';
+}
+
+function addFence() {
+  if (!tmpFence.length) return;
+  for (var i = 0; i < tmpFence.length; i++) {
+    var x = tmpFence.at(i);
+    list.push({ name: x.name, q: x.q, u: x.u, p: 0 });
+  }
+  localStorage.setItem('smeta', JSON.stringify(list));
+  document.getElementById('cnt').innerText = list.length;
+  alert('Комплект забора добавлен в общую смету! Нажмите «Смета» сверху для сравнения цен.');
+}
+</script>
+<script type="text/javascript">
+(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+m[i].l=1*new Date();
+for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+k=e.createElement(t),a=e.getElementsByTagName(t),k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+(window, document, "script", "https://yandex.ru", "ym");
+ym(114809033, "init", {clickmap:true, trackLinks:true, accurateTrackBounce:true, webvisor:true});
+</script>
+</body>
+</html>
