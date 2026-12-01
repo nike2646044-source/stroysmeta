@@ -3,45 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>СтройСмета.ру — Расчет материалов для ремонта квартиры</title>
-<style>
-* { box-sizing: border-box; margin: 0; padding: 0; font-family: sans-serif; }
-body { background: #f1f5f9; color: #0f172a; padding-bottom: 50px; }
-header { background: #fff; border-bottom: 1px solid #cbd5e1; padding: 14px; }
-.top { max-width: 960px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-.logo { font-size: 20px; font-weight: 800; color: #2563eb; text-decoration: none; }
-.nav { display: flex; gap: 8px; }
-.nlink { text-decoration: none; color: #0f172a; font-weight: 700; font-size: 14px; padding: 7px 12px; border-radius: 8px; background: #e2e8f0; }
-.nlink.active { background: #2563eb; color: #fff; }
-.badge { background: #0f172a; color: #fff; border: none; padding: 8px 14px; border-radius: 99px; font-weight: 700; cursor: pointer; }
-.badge span { background: #10b981; padding: 2px 8px; border-radius: 99px; margin-left: 4px; }
-.wrap { max-width: 960px; margin: 0 auto; padding: 0 16px; }
-.tabs { display: flex; gap: 8px; flex-wrap: wrap; padding: 16px 0; }
-.tab { background: #fff; border: 1px solid #cbd5e1; padding: 8px 14px; border-radius: 99px; font-size: 13px; font-weight: 600; cursor: pointer; }
-.tab.active { background: #2563eb; color: #fff; border-color: #2563eb; }
-.card { background: #fff; border-radius: 16px; padding: 20px; border: 1px solid #cbd5e1; display: none; }
-.card.active { display: block; }
-h1 { font-size: 20px; margin-bottom: 12px; }
-.row { display: flex; gap: 12px; margin-bottom: 12px; flex-wrap: wrap; }
-.col { flex: 1; min-width: 170px; }
-label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 4px; }
-input, select { width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px; }
-.btn { width: 100%; background: #2563eb; color: #fff; border: none; padding: 12px; border-radius: 10px; font-size: 15px; font-weight: 700; cursor: pointer; }
-.res { margin-top: 16px; padding: 14px; background: #eff6ff; border-radius: 12px; border: 1px solid #bfdbfe; display: none; }
-.rlist { list-style: none; margin-bottom: 10px; font-size: 14px; }
-.rlist li { padding: 5px 0; border-bottom: 1px dashed #bfdbfe; display: flex; justify-content: space-between; }
-.add { width: 100%; background: #10b981; color: #fff; border: none; padding: 11px; border-radius: 8px; font-weight: 700; cursor: pointer; }
-.tbox { margin-top: 12px; padding-top: 10px; border-top: 1px solid #bfdbfe; }
-.ttitle { font-size: 13px; font-weight: 700; color: #1e3a8a; margin-bottom: 6px; }
-.tgrid { display: flex; flex-wrap: wrap; gap: 6px; }
-.tchip { background: #fff; border: 1px solid #93c5fd; padding: 5px 9px; border-radius: 8px; font-size: 12px; cursor: pointer; }
-table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 14px; }
-th, td { border-bottom: 1px solid #cbd5e1; padding: 10px 6px; text-align: left; }
-.shops { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 6px; }
-.tag { font-size: 11px; font-weight: 700; text-decoration: none; padding: 3px 7px; border-radius: 5px; color: #fff; }
-.tot { margin-top: 14px; padding: 14px; background: #f8fafc; border-radius: 10px; display: flex; justify-content: space-between; font-weight: 800; font-size: 18px; }
-.seo { background: #fff; border-radius: 16px; padding: 20px; border: 1px solid #cbd5e1; margin-top: 20px; font-size: 14px; line-height: 1.5; }
-</style>
+<title>СтройСмета.ру — Расчет ремонта квартиры</title>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header>
@@ -60,93 +23,106 @@ th, td { border-bottom: 1px solid #cbd5e1; padding: 10px 6px; text-align: left; 
   <button class="tab" onclick="show('putty', this)">✨ Шпаклевка</button>
   <button class="tab" onclick="show('floor', this)">💧 Наливной пол</button>
   <button class="tab" onclick="show('tile', this)">🔲 Плитка + СВП</button>
-  <button class="tab" onclick="show('laminate', this)">🪵 Ламинат</button>
+  <button class="tab" onclick="show('laminate', this)">🪵 Ламинат / SPC</button>
   <button class="tab" onclick="show('wallpaper', this)">📜 Обои</button>
+  <button class="tab" onclick="show('paint', this)">🎨 Покраска</button>
   <button class="tab" onclick="show('smeta', this)">📋 Общая смета</button>
 </div>
-
 <div id="plaster" class="card active">
-  <h1>Штукатурка стен под ключ</h1>
+  <h1>Штукатурка стен по техкартам</h1>
+  <div class="calc-room">
+    <div class="row" style="margin-bottom:0;">
+      <div class="col"><label>Длина (м):</label><input type="number" id="p-l" value="5" oninput="calcWall('p')"></div>
+      <div class="col"><label>Ширина (м):</label><input type="number" id="p-w" value="4" oninput="calcWall('p')"></div>
+      <div class="col"><label>Высота (м):</label><input type="number" id="p-h" value="2.7" oninput="calcWall('p')"></div>
+      <div class="col"><label>Проемы (м²):</label><input type="number" id="p-o" value="4.5" oninput="calcWall('p')"></div>
+    </div>
+  </div>
   <div class="row">
-    <div class="col"><label>Площадь (м²):</label><input type="number" id="p-a" value="25"></div>
+    <div class="col"><label>Площадь стен (м²):</label><input type="number" id="p-a" value="44.1"></div>
     <div class="col"><label>Слой (мм):</label><input type="number" id="p-t" value="15"></div>
-    <div class="col"><label>Смесь:</label>
+    <div class="col"><label>Штукатурка:</label>
       <select id="p-k">
-        <option value="0.85|Штукатурка Knauf Rotband 30 кг|30">Knauf Rotband (30 кг)</option>
-        <option value="0.90|Штукатурка Волма Слой 30 кг|30">Волма Слой (30 кг)</option>
-        <option value="1.60|Штукатурка цементная 25 кг|25">Цементная (25 кг)</option>
+        <option value="0.85|30|Штукатурка Knauf Rotband 30 кг">Knauf Rotband 30 кг (0.85 кг/м²)</option>
+        <option value="0.90|30|Штукатурка Knauf HP Start 30 кг">Knauf HP Start 30 кг (0.9 кг/м²)</option>
+        <option value="0.85|30|Штукатурка Волма Слой 30 кг">Волма Слой 30 кг (0.85 кг/м²)</option>
+        <option value="0.90|30|Штукатурка Волма Гипс-Актив 30 кг">Волма Гипс-Актив 30 кг (0.9 кг/м²)</option>
+        <option value="0.90|30|Штукатурка Старатели 30 кг">Старатели Гипсовая 30 кг (0.9 кг/м²)</option>
+        <option value="0.90|30|Штукатурка Unis Теплон 30 кг">Unis Теплон 30 кг (0.9 кг/м²)</option>
+        <option value="1.70|25|Штукатурка Knauf Унтерпутц 25 кг">Knauf Унтерпутц цемент. 25 кг (1.7 кг/м²)</option>
+        <option value="1.30|25|Штукатурка Ceresit CT24 25 кг">Ceresit CT24 25 кг (1.3 кг/м²)</option>
       </select>
     </div>
   </div>
   <button class="btn" onclick="cPlaster()">Рассчитать</button>
-  <div id="r-plaster" class="res">
-    <ul class="rlist" id="v-plaster"></ul>
-    <button class="add" onclick="add('plaster')">➕ Добавить материалы</button>
-    <div class="tbox" id="tl-plaster"></div>
-  </div>
+  <div id="r-plaster" class="res"><ul class="rlist" id="v-plaster"></ul><button class="add" onclick="add('plaster')">➕ В смету</button><div class="tbox" id="tl-plaster"></div></div>
 </div>
 
 <div id="putty" class="card">
   <h1>Шпаклевка стен и потолков</h1>
-  <div class="row">
-    <div class="col"><label>Площадь (м²):</label><input type="number" id="pt-a" value="40"></div>
-    <div class="col"><label>Слои:</label>
-      <select id="pt-l">
-        <option value="2">2 слоя (~2 мм)</option>
-        <option value="1">1 слой (~1 мм)</option>
-      </select>
+  <div class="calc-room">
+    <div class="row" style="margin-bottom:0;">
+      <div class="col"><label>Длина (м):</label><input type="number" id="pt-l1" value="5" oninput="calcWall('pt')"></div>
+      <div class="col"><label>Ширина (м):</label><input type="number" id="pt-w1" value="4" oninput="calcWall('pt')"></div>
+      <div class="col"><label>Высота (м):</label><input type="number" id="pt-h1" value="2.7" oninput="calcWall('pt')"></div>
+      <div class="col"><label>Проемы (м²):</label><input type="number" id="pt-o1" value="4.5" oninput="calcWall('pt')"></div>
     </div>
+  </div>
+  <div class="row">
+    <div class="col"><label>Площадь (м²):</label><input type="number" id="pt-a" value="44.1"></div>
+    <div class="col"><label>Слои:</label><select id="pt-l"><option value="2">2 слоя (~2 мм)</option><option value="1">1 слой (~1 мм)</option><option value="3">3 слоя (~3 мм)</option></select></div>
     <div class="col"><label>Шпаклевка:</label>
       <select id="pt-k">
-        <option value="1.2|Шпаклевка Vetonit LR+ 20 кг|20|меш.">Vetonit LR+ (20 кг)</option>
-        <option value="1.1|Шпаклевка Danogips 28 кг|28|вед.">Danogips (28 кг)</option>
+        <option value="1.20|20|Шпаклевка Weber Vetonit LR+ 20 кг">Weber Vetonit LR+ 20 кг (1.2 кг/м²)</option>
+        <option value="1.20|20|Шпаклевка Weber Vetonit KR 20 кг">Weber Vetonit KR 20 кг (1.2 кг/м²)</option>
+        <option value="1.00|28|Шпаклевка Danogips SuperFinish 28 кг">Danogips SuperFinish 28 кг (1.0 кг/м²)</option>
+        <option value="1.05|18|Шпаклевка Knauf Ротбанд Паста 18 кг">Knauf Ротбанд Паста 18 кг (1.05 кг/м²)</option>
+        <option value="0.80|25|Шпаклевка Knauf Фуген 25 кг">Knauf Фуген 25 кг (0.8 кг/м²)</option>
+        <option value="0.90|25|Шпаклевка Волма Финиш 25 кг">Волма Финиш 25 кг (0.9 кг/м²)</option>
       </select>
     </div>
   </div>
   <button class="btn" onclick="cPutty()">Рассчитать</button>
-  <div id="r-putty" class="res">
-    <ul class="rlist" id="v-putty"></ul>
-    <button class="add" onclick="add('putty')">➕ Добавить материалы</button>
-    <div class="tbox" id="tl-putty"></div>
-  </div>
+  <div id="r-putty" class="res"><ul class="rlist" id="v-putty"></ul><button class="add" onclick="add('putty')">➕ В смету</button><div class="tbox" id="tl-putty"></div></div>
 </div>
+
 <div id="floor" class="card">
   <h1>Наливной пол и стяжка</h1>
   <div class="row">
-    <div class="col"><label>Площадь (м²):</label><input type="number" id="f-a" value="18"></div>
-    <div class="col"><label>Слой (мм):</label><input type="number" id="f-t" value="10"></div>
+    <div class="col"><label>Площадь пола (м²):</label><input type="number" id="f-a" value="18"></div>
+    <div class="col"><label>Толщина (мм):</label><input type="number" id="f-t" value="10"></div>
     <div class="col"><label>Смесь:</label>
       <select id="f-k">
-        <option value="1.5|Наливной пол Волма Нивелир 20 кг|20">Волма Нивелир (20 кг)</option>
-        <option value="1.8|Ровнитель грубый 25 кг|25">Грубый ровнитель (25 кг)</option>
+        <option value="1.50|20|Наливной пол Weber Vetonit 3000 20 кг">Weber Vetonit 3000 20 кг (1.5 кг/м²)</option>
+        <option value="1.25|20|Наливной пол Волма Нивелир 20 кг">Волма Нивелир Экспресс 20 кг (1.25 кг/м²)</option>
+        <option value="1.40|20|Наливной пол Старатели 20 кг">Старатели Быстротвердеющий 20 кг (1.4 кг/м²)</option>
+        <option value="1.40|20|Наливной пол Unis Горизонт 20 кг">Unis Горизонт 20 кг (1.4 кг/м²)</option>
+        <option value="1.50|25|Наливной пол Ceresit CN 175 25 кг">Ceresit CN 175 25 кг (1.5 кг/м²)</option>
+        <option value="1.80|40|Пескобетон М300 Русеан 40 кг">Пескобетон М300 Русеан 40 кг (1.8 кг/м²)</option>
       </select>
     </div>
   </div>
   <button class="btn" onclick="cFloor()">Рассчитать</button>
-  <div id="r-floor" class="res">
-    <ul class="rlist" id="v-floor"></ul>
-    <button class="add" onclick="add('floor')">➕ Добавить материалы</button>
-    <div class="tbox" id="tl-floor"></div>
-  </div>
+  <div id="r-floor" class="res"><ul class="rlist" id="v-floor"></ul><button class="add" onclick="add('floor')">➕ В смету</button><div class="tbox" id="tl-floor"></div></div>
 </div>
-
 <div id="tile" class="card">
-  <h1>Плитка и СВП</h1>
+  <h1>Плитка, керамогранит и СВП</h1>
   <div class="row">
     <div class="col"><label>Площадь (м²):</label><input type="number" id="t-a" value="12"></div>
-    <div class="col"><label>Тип плитки:</label>
+    <div class="col"><label>Размер и клей:</label>
       <select id="t-type">
-        <option value="Керамогранит 60х60 см|Клей усиленный С2 25 кг|12">Керамогранит 60х60</option>
-        <option value="Плитка 30х60 см|Клей Ceresit CM11 25 кг|18">Плитка 30х60</option>
+        <option value="12|5.0|Керамогранит 60х60 см|Клей С2 Litokol K80 / Ceresit CM14 25 кг">Керамогранит 60х60 см (клей С2)</option>
+        <option value="10|6.0|Керамогранит 60х120 см|Клей С2 S1 Ceresit CM16 25 кг">Керамогранит 60х120 см (клей С2 S1)</option>
+        <option value="10|5.5|Керамогранит 80х80 см|Клей С2 Litokol K80 25 кг">Керамогранит 80х80 см (клей С2)</option>
+        <option value="16|5.0|Керамогранит под дерево 20х120 см|Клей С2 S1 Weber 25 кг">Керамогранит под дерево 20х120 см</option>
+        <option value="18|4.0|Плитка настенная 30х60 см|Клей Ceresit CM11 / Юнис 25 кг">Плитка настенная 30х60 см</option>
+        <option value="20|4.0|Плитка настенная 25х50 см|Клей Ceresit CM11 25 кг">Плитка настенная 25х50 см</option>
+        <option value="16|4.5|Плитка напольная 45х45 см|Клей Ceresit CM11 25 кг">Плитка напольная 45х45 см</option>
       </select>
     </div>
   </div>
-  <button class="btn" onclick="cTile()">Рассчитать</button>
-  <div id="r-tile" class="res">
-    <ul class="rlist" id="v-tile"></ul>
-    <button class="add" onclick="add('tile')">➕ Добавить материалы</button>
-    <div class="tbox" id="tl-tile"></div>
-  </div>
+  <button class="btn" onclick="cTile()">Рассчитать с СВП</button>
+  <div id="r-tile" class="res"><ul class="rlist" id="v-tile"></ul><button class="add" onclick="add('tile')">➕ В смету</button><div class="tbox" id="tl-tile"></div></div>
 </div>
 
 <div id="laminate" class="card">
@@ -155,39 +131,56 @@ th, td { border-bottom: 1px solid #cbd5e1; padding: 10px 6px; text-align: left; 
     <div class="col"><label>Площадь (м²):</label><input type="number" id="l-a" value="20"></div>
     <div class="col"><label>Покрытие:</label>
       <select id="l-mat">
-        <option value="2.13|Ламинат 33 класс (упак.)|Подложка 3 мм (упак.)">Ламинат 33 класс</option>
-        <option value="2.20|Кварцвинил SPC (упак.)|Подложка SPC 1.5 мм (рул.)">Кварцвинил SPC</option>
+        <option value="2.40|10|1.05|Ламинат 32 кл. 8 мм (2.4 м²)|Подложка XPS 3 мм (10 м²)">Ламинат 32 класс 8 мм (прямая)</option>
+        <option value="2.13|7|1.05|Ламинат 33 кл. 8 мм (2.13 м²)|Подложка хвойная 3 мм (7 м²)">Ламинат 33 класс 8 мм (прямая)</option>
+        <option value="1.85|7|1.05|Ламинат 33 кл. 10 мм (1.85 м²)|Подложка хвойная 3 мм (7 м²)">Ламинат 33 класс 10 мм</option>
+        <option value="1.60|10|1.05|Ламинат 33 кл. 12 мм (1.6 м²)|Подложка XPS 3 мм (10 м²)">Ламинат 33 класс 12 мм</option>
+        <option value="1.60|7|1.12|Ламинат «Английская ёлочка» (1.6 м²)|Подложка хвойная 3 мм (7 м²)">Ламинат «Ёлочка» (+12%)</option>
+        <option value="2.20|10|1.05|Кварцвинил SPC 4-5 мм (2.2 м²)|Подложка SPC 1.5 мм (10 м²)">Кварцвинил замковый SPC</option>
       </select>
     </div>
   </div>
-  <button class="btn" onclick="cLam()">Рассчитать</button>
-  <div id="r-laminate" class="res">
-    <ul class="rlist" id="v-laminate"></ul>
-    <button class="add" onclick="add('laminate')">➕ Добавить материалы</button>
-    <div class="tbox" id="tl-laminate"></div>
-  </div>
+  <button class="btn" onclick="cLam()">Рассчитать пол</button>
+  <div id="r-laminate" class="res"><ul class="rlist" id="v-laminate"></ul><button class="add" onclick="add('laminate')">➕ В смету</button><div class="tbox" id="tl-laminate"></div></div>
 </div>
 
 <div id="wallpaper" class="card">
-  <h1>Поклейка обоев</h1>
+  <h1>Обои с учетом проемов</h1>
   <div class="row">
-    <div class="col"><label>Периметр (м):</label><input type="number" id="wp-p" value="16"></div>
-    <div class="col"><label>Высота (м):</label><input type="number" id="wp-h" value="2.7" step="0.1"></div>
-    <div class="col"><label>Ширина:</label>
-      <select id="wp-w">
-        <option value="1.06|Обои флизелиновые 1.06 м">1.06 м</option>
-        <option value="0.53|Обои стандарт 0.53 м">0.53 м</option>
+    <div class="col"><label>Длина (м):</label><input type="number" id="wp-l" value="5"></div>
+    <div class="col"><label>Ширина (м):</label><input type="number" id="wp-w1" value="4"></div>
+    <div class="col"><label>Высота (м):</label><input type="number" id="wp-h" value="2.7"></div>
+    <div class="col"><label>Ширина проемов (м):</label><input type="number" id="wp-o" value="2.3"></div>
+  </div>
+  <div class="row"><div class="col"><label>Тип обоев:</label>
+    <select id="wp-w">
+      <option value="1.06|10.05|Обои винил на флизелине (1.06х10.05 м)|Клей флизелиновый Kleo/Quelyd">Винил на флизелине (1.06х10.05 м)</option>
+      <option value="1.06|25.00|Обои флизелин под покраску (1.06х25 м)|Клей для тяжелого флизелина">Флизелин под покраску (1.06х25 м)</option>
+      <option value="1.06|9.40|Обои с подгоном рисунка 64 см (1.06х10.05 м)|Клей флизелиновый усиленный">С подгоном рисунка 64 см</option>
+      <option value="0.53|10.05|Обои стандарт (0.53х10.05 м)|Клей обойный универсальный">Стандартные обои (0.53х10.05 м)</option>
+    </select>
+  </div></div>
+  <button class="btn" onclick="cWallp()">Рассчитать обои</button>
+  <div id="r-wallpaper" class="res"><ul class="rlist" id="v-wallpaper"></ul><button class="add" onclick="add('wallpaper')">➕ В смету</button><div class="tbox" id="tl-wallpaper"></div></div>
+</div>
+
+<div id="paint" class="card">
+  <h1>Покраска стен и потолков (2 слоя)</h1>
+  <div class="row">
+    <div class="col"><label>Площадь (м²):</label><input type="number" id="pn-a" value="40"></div>
+    <div class="col"><label>Краска:</label>
+      <select id="pn-k">
+        <option value="0.22|9|Краска Dulux Bindo 7 моющаяся (9 л)">Dulux Bindo 7 моющаяся (9 л)</option>
+        <option value="0.20|9|Краска Dulux Diamond Matt (9 л)">Dulux Diamond Matt (9 л)</option>
+        <option value="0.20|9|Краска Tikkurila Euro Power 7 (9 л)">Tikkurila Euro Power 7 (9 л)</option>
+        <option value="0.24|9|Краска Parade W4 / D100 (9 л)">Parade W4 / D100 (9 л)</option>
+        <option value="0.25|9|Краска Marshall Export 7 (9 л)">Marshall Export 7 (9 л)</option>
       </select>
     </div>
   </div>
-  <button class="btn" onclick="cWallp()">Рассчитать</button>
-  <div id="r-wallpaper" class="res">
-    <ul class="rlist" id="v-wallpaper"></ul>
-    <button class="add" onclick="add('wallpaper')">➕ Добавить материалы</button>
-    <div class="tbox" id="tl-wallpaper"></div>
-  </div>
+  <button class="btn" onclick="cPaint()">Рассчитать краску</button>
+  <div id="r-paint" class="res"><ul class="rlist" id="v-paint"></ul><button class="add" onclick="add('paint')">➕ В смету</button><div class="tbox" id="tl-paint"></div></div>
 </div>
-
 <div id="smeta" class="card">
   <h1>Общая смета</h1>
   <label>Регион:</label>
@@ -196,45 +189,46 @@ th, td { border-bottom: 1px solid #cbd5e1; padding: 10px 6px; text-align: left; 
     <option value="https://obi.ru|OBI">Москва (OBI)</option>
     <option value="https://maxidom.ru|Максидом">Санкт-Петербург (Максидом)</option>
   </select>
-  <table>
-    <thead><tr><th>Позиция</th><th>Кол-во</th><th>Цена</th><th>Сумма</th><th></th></tr></thead>
-    <tbody id="tbody"></tbody>
-  </table>
+  <table><thead><tr><th>Позиция</th><th>Кол-во</th><th>Цена</th><th>Сумма</th><th></th></tr></thead><tbody id="tbody"></tbody></table>
   <div class="tot"><span>Итого:</span><span id="tot">0 ₽</span></div>
   <button class="btn" style="background:#0f172a;margin-top:12px" onclick="csv()">📊 Скачать Excel</button>
 </div>
 
 <div class="seo">
-  <h2 style="font-size:18px;margin-bottom:8px;">Нормы расхода стройматериалов при ремонте квартиры</h2>
-  <p style="color:#475569;margin-bottom:10px;">Калькулятор СтройСмета.ру рассчитывает материалы по техкартам производителей (Knauf, Ceresit, Vetonit, Волма) с учетом запаса на подрезку.</p>
+  <h2 style="font-size:18px;margin-bottom:8px;">Нормы расхода стройматериалов по техкартам</h2>
+  <p style="color:#475569;margin-bottom:10px;">Расчеты основаны на заводских паспортах Knauf, Ceresit, Weber Vetonit, Волма, Dulux и Tikkurila с учетом запаса.</p>
   <table>
     <thead><tr><th>Материал</th><th>Средний расход</th><th>Запас</th></tr></thead>
     <tbody>
-      <tr><td>Гипсовая штукатурка</td><td>0,85–0,9 кг/м² на 1 мм</td><td>+5–10%</td></tr>
-      <tr><td>Финишная шпаклевка</td><td>1,0–1,2 кг/м² на 1 мм</td><td>+5%</td></tr>
-      <tr><td>Наливной пол</td><td>1,5–1,8 кг/м² на 1 мм</td><td>+5–10%</td></tr>
-      <tr><td>Плиточный клей</td><td>4,0–5,0 кг/м²</td><td>+10%</td></tr>
-      <tr><td>Грунтовка</td><td>150–200 мл/м² в 1 слой</td><td>+10%</td></tr>
+      <tr><td>Гипсовая штукатурка (Knauf, Волма)</td><td>0,85–0,9 кг/м² на 1 мм</td><td>+5–10%</td></tr>
+      <tr><td>Цементная штукатурка</td><td>1,3–1,7 кг/м² на 1 мм</td><td>+10%</td></tr>
+      <tr><td>Финишная шпаклевка (Vetonit, Danogips)</td><td>0,8–1,2 кг/м² на 1 мм</td><td>+5%</td></tr>
+      <tr><td>Наливной пол / ровнитель</td><td>1,25–1,8 кг/м² на 1 мм</td><td>+5–10%</td></tr>
+      <tr><td>Плиточный клей (гребенка 8–10 мм)</td><td>3,8–6,0 кг/м²</td><td>+10%</td></tr>
+      <tr><td>Интерьерная краска (в 2 слоя)</td><td>1 л на 4–5 м²</td><td>+5%</td></tr>
     </tbody>
   </table>
 </div>
 <p style="margin-top:14px;font-size:12px;color:#64748b;text-align:center;">Расчет носит справочный характер и основан на усредненных нормах расхода производителей.</p>
 </div>
 <script>
-let list = JSON.parse(localStorage.getItem('smeta') || '[]');
-let tmp = {};
-const tools = {
-  plaster: ['Правило 2 м', 'Шпатель 450 мм', 'Кельма', 'Миксер', 'Ведро 20 л'],
-  putty: ['Шпатель 600 мм', 'Шпатель 100 мм', 'Терка шлифовальная'],
-  floor: ['Валик игольчатый', 'Ракля', 'Миксер строительный'],
-  tile: ['Плиткорез 600 мм', 'Шпатель зубчатый 10 мм', 'Щипцы для СВП'],
-  laminate: ['Лобзик электрический', 'Киянка резиновая', 'Скоба добивочная'],
-  wallpaper: ['Валик для швов', 'Шпатель обойный', 'Нож 18 мм']
+var list = JSON.parse(localStorage.getItem('smeta') || '[]');
+var tmp = {};
+var tools = {
+  plaster: ['Правило 2 м', 'Шпатель 450 мм', 'Кельма', 'Миксер'],
+  putty: ['Шпатель 600 мм', 'Шпатель 100 мм', 'Терка'],
+  floor: ['Валик игольчатый', 'Ракля', 'Миксер'],
+  tile: ['Плиткорез 600 мм', 'Шпатель зубчатый', 'Щипцы СВП'],
+  laminate: ['Лобзик', 'Киянка резиновая', 'Скоба'],
+  wallpaper: ['Валик для швов', 'Шпатель обойный', 'Нож 18 мм'],
+  paint: ['Валик 250 мм', 'Кювета', 'Кисть 50 мм']
 };
 
 function show(id, btn) {
-  document.querySelectorAll('.card').forEach(c => c.classList.remove('active'));
-  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  var cards = document.querySelectorAll('.card');
+  for (var i = 0; i < cards.length; i++) cards.item(i).classList.remove('active');
+  var tabs = document.querySelectorAll('.tab');
+  for (var j = 0; j < tabs.length; j++) tabs.item(j).classList.remove('active');
   document.getElementById(id).classList.add('active');
   if (btn) btn.classList.add('active');
   if (id === 'smeta') render();
@@ -245,11 +239,24 @@ function save() {
   document.getElementById('cnt').innerText = list.length;
 }
 
+function calcWall(p) {
+  var s = (p === 'p') ? '' : '1';
+  var l = parseFloat(document.getElementById(p + '-l' + s).value) || 0;
+  var w = parseFloat(document.getElementById(p + '-w' + s).value) || 0;
+  var h = parseFloat(document.getElementById(p + '-h' + s).value) || 0;
+  var o = parseFloat(document.getElementById(p + '-o' + s).value) || 0;
+  var res = Math.max(0, ((l + w) * 2 * h) - o);
+  document.getElementById(p + '-a').value = res.toFixed(1);
+}
+
 function add(k) {
   if (!tmp[k]) return;
-  tmp[k].forEach(x => list.push({ name: x.name, q: x.q, u: x.u, p: 0 }));
+  for (var i = 0; i < tmp[k].length; i++) {
+    var x = tmp[k].at(i);
+    list.push({ name: x.name, q: x.q, u: x.u, p: 0 });
+  }
   save();
-  alert('Материалы добавлены в смету!');
+  alert('Добавлено в смету!');
 }
 
 function addTool(t) {
@@ -258,122 +265,159 @@ function addTool(t) {
   alert('Инструмент добавлен!');
 }
 
-function showList(key, items) {
-  const ul = document.getElementById('v-' + key);
-  ul.innerHTML = items.map(i => '<li><span>' + i.name + '</span><b>' + i.q + ' ' + i.u + '</b></li>').join('');
-  const tl = document.getElementById('tl-' + key);
-  const btns = tools[key].map(t => '<button class="tchip" onclick="addTool(\'' + t + '\')">+ ' + t + '</button>').join('');
-  tl.innerHTML = '<div class="ttitle">🛠️ Инструмент (нажмите для добавления):</div><div class="tgrid">' + btns + '</div>';
-  document.getElementById('r-' + key).style.display = 'block';
+function showList(k, items) {
+  var html = '';
+  for (var i = 0; i < items.length; i++) {
+    var it = items.at(i);
+    html += '<li><span>' + it.name + '</span><b>' + it.q + ' ' + it.u + '</b></li>';
+  }
+  document.getElementById('v-' + k).innerHTML = html;
+  var btns = '';
+  for (var j = 0; j < tools[k].length; j++) {
+    var t = tools[k].at(j);
+    btns += '<button class="tchip" onclick="addTool(\'' + t + '\')">+ ' + t + '</button>';
+  }
+  var tl = document.getElementById('tl-' + k);
+  tl.innerHTML = '<div style="font-size:13px;font-weight:700">🛠️ Инструмент:</div><div class="tgrid">' + btns + '</div>';
+  document.getElementById('r-' + k).style.display = 'block';
 }
+
 function cPlaster() {
-  const a = +document.getElementById('p-a').value || 0;
-  const t = +document.getElementById('p-t').value || 0;
-  const parts = document.getElementById('p-k').value.split('|');
+  var a = parseFloat(document.getElementById('p-a').value) || 0;
+  var t = parseFloat(document.getElementById('p-t').value) || 0;
+  var v = document.getElementById('p-k').value.split('|');
+  var bags = Math.ceil((a * t * parseFloat(v.at(0))) / parseFloat(v.at(1)));
   tmp.plaster = [
-    { name: parts[1], q: Math.ceil((a * t * (+parts[0])) / (+parts[2])), u: 'меш.' },
-    { name: 'Грунтовка глубокая 10 л', q: Math.ceil((a * 0.2) / 10), u: 'кан.' },
-    { name: 'Маяк штукатурный 3 м', q: Math.ceil(a * 0.6), u: 'шт.' },
-    { name: 'Сетка штукатурная 50 м²', q: Math.ceil(a / 50), u: 'рул.' }
+    { name: v.at(2), q: bags, u: 'меш.' },
+    { name: 'Грунтовка 10 л', q: Math.ceil((a * 0.2) / 10), u: 'кан.' },
+    { name: 'Маяк 3 м', q: Math.ceil(a * 0.6), u: 'шт.' }
   ];
   showList('plaster', tmp.plaster);
 }
 
 function cPutty() {
-  const a = +document.getElementById('pt-a').value || 0;
-  const l = +document.getElementById('pt-l').value || 2;
-  const parts = document.getElementById('pt-k').value.split('|');
+  var a = parseFloat(document.getElementById('pt-a').value) || 0;
+  var l = parseFloat(document.getElementById('pt-l').value) || 2;
+  var v = document.getElementById('pt-k').value.split('|');
+  var bags = Math.ceil((a * l * parseFloat(v.at(0))) / parseFloat(v.at(1)));
   tmp.putty = [
-    { name: parts[1], q: Math.ceil((a * l * (+parts[0])) / (+parts[2])), u: parts[3] },
-    { name: 'Грунтовка под шпаклевку 10 л', q: Math.ceil((a * 0.15) / 10), u: 'кан.' },
-    { name: 'Сетка шлифовальная (5 шт)', q: Math.ceil(a / 15), u: 'упак.' }
+    { name: v.at(2), q: bags, u: 'шт.' },
+    { name: 'Грунтовка 10 л', q: Math.ceil((a * 0.15) / 10), u: 'кан.' },
+    { name: 'Сетка шлифовальная', q: Math.ceil(a / 15), u: 'упак.' }
   ];
   showList('putty', tmp.putty);
 }
-
 function cFloor() {
-  const a = +document.getElementById('f-a').value || 0;
-  const t = +document.getElementById('f-t').value || 0;
-  const parts = document.getElementById('f-k').value.split('|');
+  var a = parseFloat(document.getElementById('f-a').value) || 0;
+  var t = parseFloat(document.getElementById('f-t').value) || 0;
+  var v = document.getElementById('f-k').value.split('|');
+  var bags = Math.ceil((a * t * parseFloat(v.at(0))) / parseFloat(v.at(1)));
   tmp.floor = [
-    { name: parts[1], q: Math.ceil((a * t * (+parts[0])) / (+parts[2])), u: 'меш.' },
-    { name: 'Грунтовка глубокая 10 л', q: Math.ceil((a * 0.25) / 10), u: 'кан.' },
+    { name: v.at(2), q: bags, u: 'меш.' },
+    { name: 'Грунтовка 10 л', q: Math.ceil((a * 0.25) / 10), u: 'кан.' },
     { name: 'Лента демпферная 25 м', q: Math.ceil((Math.sqrt(a) * 4 * 1.15) / 25), u: 'рул.' }
   ];
   showList('floor', tmp.floor);
 }
 
 function cTile() {
-  const a = +document.getElementById('t-a').value || 0;
-  const parts = document.getElementById('t-type').value.split('|');
-  const clips = Math.ceil(a * (+parts[2]));
+  var a = parseFloat(document.getElementById('t-a').value) || 0;
+  var v = document.getElementById('t-type').value.split('|');
+  var cl = Math.ceil(a * parseFloat(v.at(0)));
   tmp.tile = [
-    { name: parts[0], q: +(a * 1.1).toFixed(1), u: 'м²' },
-    { name: parts[1], q: Math.ceil((a * 4.5) / 25), u: 'меш.' },
-    { name: 'Затирка для швов (2 кг)', q: Math.ceil((a * 0.35) / 2), u: 'упак.' },
-    { name: 'СВП зажимы (100 шт)', q: Math.ceil(clips / 100), u: 'упак.' },
-    { name: 'СВП клинья (100 шт)', q: Math.ceil(Math.min(clips, 100) / 100), u: 'упак.' }
+    { name: v.at(2), q: +(a * 1.1).toFixed(1), u: 'м²' },
+    { name: v.at(3), q: Math.ceil((a * parseFloat(v.at(1))) / 25), u: 'меш.' },
+    { name: 'Затирка 2 кг', q: Math.ceil((a * 0.35) / 2), u: 'упак.' },
+    { name: 'СВП зажимы 100 шт', q: Math.ceil(cl / 100), u: 'упак.' },
+    { name: 'СВП клинья 100 шт', q: 1, u: 'упак.' }
   ];
   showList('tile', tmp.tile);
 }
+
 function cLam() {
-  const a = +document.getElementById('l-a').value || 0;
-  const parts = document.getElementById('l-mat').value.split('|');
+  var a = parseFloat(document.getElementById('l-a').value) || 0;
+  var v = document.getElementById('l-mat').value.split('|');
   tmp.laminate = [
-    { name: parts[1], q: Math.ceil((a * 1.05) / (+parts[0])), u: 'упак.' },
-    { name: parts[2], q: Math.ceil(a / 10), u: 'упак.' },
-    { name: 'Плинтус напольный 2.5 м', q: Math.ceil((Math.sqrt(a) * 4 * 1.1) / 2.5), u: 'шт.' }
+    { name: v.at(3), q: Math.ceil((a * parseFloat(v.at(2))) / parseFloat(v.at(0))), u: 'упак.' },
+    { name: v.at(4), q: Math.ceil(a / parseFloat(v.at(1))), u: 'упак.' },
+    { name: 'Плинтус 2.5 м', q: Math.ceil((Math.sqrt(a) * 4 * 1.1) / 2.5), u: 'шт.' }
   ];
   showList('laminate', tmp.laminate);
 }
 
 function cWallp() {
-  const p = +document.getElementById('wp-p').value || 0;
-  const h = +document.getElementById('wp-h').value || 0;
-  const parts = document.getElementById('wp-w').value.split('|');
-  const rolls = Math.ceil(Math.ceil(p / (+parts[0])) / Math.max(1, Math.floor(10.05 / (h + 0.1))));
+  var l = parseFloat(document.getElementById('wp-l').value) || 0;
+  var w = parseFloat(document.getElementById('wp-w1').value) || 0;
+  var h = parseFloat(document.getElementById('wp-h').value) || 0;
+  var o = parseFloat(document.getElementById('wp-o').value) || 0;
+  var p = Math.max(1, ((l + w) * 2) - o);
+  var v = document.getElementById('wp-w').value.split('|');
+  var r = Math.ceil(Math.ceil(p / parseFloat(v.at(0))) / Math.max(1, Math.floor(parseFloat(v.at(1)) / (h + 0.1))));
   tmp.wallpaper = [
-    { name: parts[1], q: rolls, u: 'рул.' },
-    { name: 'Клей обойный (пачка)', q: Math.ceil(rolls / 5), u: 'пач.' },
-    { name: 'Грунтовка под обои 5 л', q: Math.ceil((p * h * 0.15) / 5), u: 'кан.' }
+    { name: v.at(2), q: r, u: 'рул.' },
+    { name: v.at(3), q: Math.ceil(r / 5), u: 'пач.' },
+    { name: 'Грунтовка 5 л', q: Math.ceil((p * h * 0.15) / 5), u: 'кан.' }
   ];
   showList('wallpaper', tmp.wallpaper);
 }
 
+function cPaint() {
+  var a = parseFloat(document.getElementById('pn-a').value) || 0;
+  var v = document.getElementById('pn-k').value.split('|');
+  tmp.paint = [
+    { name: v.at(2), q: Math.ceil((a * parseFloat(v.at(0))) / parseFloat(v.at(1))), u: 'бан.' },
+    { name: 'Грунтовка 10 л', q: Math.ceil((a * 0.15) / 10), u: 'кан.' },
+    { name: 'Лента малярная', q: Math.ceil(a / 20), u: 'рул.' }
+  ];
+  showList('paint', tmp.paint);
+}
+
+function setPrice(idx, val) { list.at(idx).p = parseFloat(val) || 0; save(); render(); }
+function delItem(idx) { list.splice(idx, 1); save(); render(); }
+
 function render() {
-  const tb = document.getElementById('tbody');
+  var tb = document.getElementById('tbody');
   tb.innerHTML = '';
-  let sum = 0;
-  const reg = document.getElementById('reg').value.split('|');
-  list.forEach((it, i) => {
-    const s = Math.round(it.q * (it.p || 0));
+  var sum = 0;
+  var reg = document.getElementById('reg').value.split('|');
+  var rUrl = reg.at(0), rName = reg.at(1);
+  for (var i = 0; i < list.length; i++) {
+    var it = list.at(i);
+    var s = Math.round(it.q * (it.p || 0));
     sum += s;
-    const q = encodeURIComponent(it.name.replace('Инструмент: ', ''));
-    let links = '<div class="shops">';
-    links += '<a href="https://lemanapro.ru' + q + '" target="_blank" class="tag" style="background:#43b02a">Лемана</a> ';
-    links += '<a href="https://petrovich.ru' + q + '" target="_blank" class="tag" style="background:#d9272e">Петрович</a> ';
-    links += '<a href="' + reg[0] + q + '" target="_blank" class="tag" style="background:#0f172a">' + reg[1] + '</a> ';
-    links += '<a href="https://vseinstrumenti.ru' + q + '" target="_blank" class="tag" style="background:#be123c">ВсеИнстр.</a> ';
-    links += '<a href="https://yandex.ru' + q + '" target="_blank" class="tag" style="background:#fc3f1d">Маркет</a> ';
-    links += '<a href="https://ozon.ru' + q + '" target="_blank" class="tag" style="background:#005bff">Ozon</a>';
-    links += '</div>';
-    tb.innerHTML += '<tr><td><b>' + it.name + '</b>' + links + '</td><td>' + it.q + ' ' + it.u + '</td><td><input type="number" style="width:70px;padding:4px" value="' + (it.p || '') + '" onchange="list[' + i + '].p=+this.value||0;save();render()"></td><td><b>' + s + ' ₽</b></td><td><button style="border:none;background:none;color:red;cursor:pointer" onclick="list.splice(' + i + ',1);save();render()">✕</button></td></tr>';
-  });
+    var q = encodeURIComponent(it.name.replace('Инструмент: ', ''));
+    var lk = '<div class="shops">';
+    lk += '<a href="https://lemanapro.ru' + q + '" target="_blank" class="tag" style="background:#43b02a">Лемана</a> ';
+    lk += '<a href="https://petrovich.ru' + q + '" target="_blank" class="tag" style="background:#d9272e">Петрович</a> ';
+    lk += '<a href="' + rUrl + q + '" target="_blank" class="tag" style="background:#0f172a">' + rName + '</a> ';
+    lk += '<a href="https://vseinstrumenti.ru' + q + '" target="_blank" class="tag" style="background:#be123c">ВсеИнстр.</a> ';
+    lk += '<a href="https://yandex.ru' + q + '" target="_blank" class="tag" style="background:#fc3f1d">Маркет</a> ';
+    lk += '<a href="https://ozon.ru' + q + '" target="_blank" class="tag" style="background:#005bff">Ozon</a></div>';
+    tb.innerHTML += '<tr><td><b>' + it.name + '</b>' + lk + '</td><td>' + it.q + ' ' + it.u + '</td><td><input type="number" style="width:70px;padding:4px" value="' + (it.p || '') + '" onchange="setPrice(' + i + ', this.value)"></td><td><b>' + s + ' ₽</b></td><td><button style="border:none;background:none;color:red;cursor:pointer" onclick="delItem(' + i + ')">✕</button></td></tr>';
+  }
   document.getElementById('tot').innerText = sum + ' ₽';
 }
 
 function csv() {
-  let c = '\uFEFFПозиция;Кол-во;Ед.;Цена;Сумма\n';
-  list.forEach(x => {
+  var c = '\uFEFFПозиция;Кол-во;Ед.;Цена;Сумма\n';
+  for (var i = 0; i < list.length; i++) {
+    var x = list.at(i);
     c += x.name + ';' + x.q + ';' + x.u + ';' + (x.p || 0) + ';' + Math.round(x.q * (x.p || 0)) + '\n';
-  });
-  const a = document.createElement('a');
+  }
+  var a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob([c], { type: 'text/csv;charset=utf-8;' }));
   a.download = 'smeta.csv';
   a.click();
 }
 save();
 </script>
-<script type="text/javascript">(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,"script","https://yandex.ru","ym");ym(114809033,"init",{clickmap:true,trackLinks:true,accurateTrackBounce:true,webvisor:true});</script>
+<script type="text/javascript">
+(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+m[i].l=1*new Date();
+for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+k=e.createElement(t),a=e.getElementsByTagName(t),k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+(window, document, "script", "https://yandex.ru", "ym");
+ym(114809033, "init", {clickmap:true, trackLinks:true, accurateTrackBounce:true, webvisor:true});
+</script>
 </body>
 </html>
