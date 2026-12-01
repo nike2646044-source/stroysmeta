@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>СтройСмета.ру</title>
+<title>СтройСмета.ру — Расчет материалов для ремонта квартиры</title>
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; font-family: sans-serif; }
 body { background: #f1f5f9; color: #0f172a; padding-bottom: 50px; }
@@ -40,6 +40,7 @@ th, td { border-bottom: 1px solid #cbd5e1; padding: 10px 6px; text-align: left; 
 .shops { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 6px; }
 .tag { font-size: 11px; font-weight: 700; text-decoration: none; padding: 3px 7px; border-radius: 5px; color: #fff; }
 .tot { margin-top: 14px; padding: 14px; background: #f8fafc; border-radius: 10px; display: flex; justify-content: space-between; font-weight: 800; font-size: 18px; }
+.seo { background: #fff; border-radius: 16px; padding: 20px; border: 1px solid #cbd5e1; margin-top: 20px; font-size: 14px; line-height: 1.5; }
 </style>
 </head>
 <body>
@@ -202,19 +203,23 @@ th, td { border-bottom: 1px solid #cbd5e1; padding: 10px 6px; text-align: left; 
   <div class="tot"><span>Итого:</span><span id="tot">0 ₽</span></div>
   <button class="btn" style="background:#0f172a;margin-top:12px" onclick="csv()">📊 Скачать Excel</button>
 </div>
+
+<div class="seo">
+  <h2 style="font-size:18px;margin-bottom:8px;">Нормы расхода стройматериалов при ремонте квартиры</h2>
+  <p style="color:#475569;margin-bottom:10px;">Калькулятор СтройСмета.ру рассчитывает материалы по техкартам производителей (Knauf, Ceresit, Vetonit, Волма) с учетом запаса на подрезку.</p>
+  <table>
+    <thead><tr><th>Материал</th><th>Средний расход</th><th>Запас</th></tr></thead>
+    <tbody>
+      <tr><td>Гипсовая штукатурка</td><td>0,85–0,9 кг/м² на 1 мм</td><td>+5–10%</td></tr>
+      <tr><td>Финишная шпаклевка</td><td>1,0–1,2 кг/м² на 1 мм</td><td>+5%</td></tr>
+      <tr><td>Наливной пол</td><td>1,5–1,8 кг/м² на 1 мм</td><td>+5–10%</td></tr>
+      <tr><td>Плиточный клей</td><td>4,0–5,0 кг/м²</td><td>+10%</td></tr>
+      <tr><td>Грунтовка</td><td>150–200 мл/м² в 1 слой</td><td>+10%</td></tr>
+    </tbody>
+  </table>
 </div>
-<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://sitemaps.org">
-  <url>
-    <loc>https://raschet-stroyki.ru</loc>
-    <priority>1.0</priority>
-  </url>
-  <url>
-    <loc>https://raschet-stroyki.rudom.html</loc>
-    <priority>0.9</priority>
-  </url>
-</urlset>
-<p style="margin-top:16px;font-size:12px;color:#64748b;text-align:center;">
+<p style="margin-top:14px;font-size:12px;color:#64748b;text-align:center;">Расчет носит справочный характер и основан на усредненных нормах расхода производителей.</p>
+</div>
 <script>
 let list = JSON.parse(localStorage.getItem('smeta') || '[]');
 let tmp = {};
@@ -369,18 +374,6 @@ function csv() {
 }
 save();
 </script>
-<!-- Yandex.Metrika counter -->
-<script type="text/javascript">
-    (function(m,e,t,r,i,k,a){
-        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
-        m[i].l=1*new Date();
-        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
-        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
-    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=114809033', 'ym');
-
-    ym(114809033, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
-</script>
-<noscript><div><img src="https://mc.yandex.ru/watch/114809033" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
-<!-- /Yandex.Metrika counter -->
+<script type="text/javascript">(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,"script","https://yandex.ru","ym");ym(114809033,"init",{clickmap:true,trackLinks:true,accurateTrackBounce:true,webvisor:true});</script>
 </body>
 </html>
